@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة النشر</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#15181a;color:#fff;font:16px/1.6 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+input,textarea,select,button{width:100%;padding:12px;margin-top:8px;font:inherit;background:#252a2d;color:#fff;border:2px solid #3f7d20;border-radius:8px}
+button{background:#7ed957;color:#10200a;font-weight:700}
+label{display:block;margin-top:12px}
+a{color:#7ed957}
+</style>
+</head>
+<body>
+<main>
+<a href="./">رجوع للتطبيق</a>
+<h2>لوحة النشر</h2>
+<label>مفتاح GitHub (مرة وحدة، لا تنطيه لأحد)<input id="k" type="password" autocomplete="off"></label>
+<input id="n" placeholder="اسم المود">
+<input id="v" placeholder="الإصدار، مثلاً 1.21">
+<select id="c" aria-label="القسم"><option>أسلحة</option><option>حيوانات</option><option>سيارات</option><option>أثاث</option></select>
+<textarea id="d" rows="4" placeholder="وصف المود"></textarea>
+<label>الصور (لحد 4)<input id="i" type="file" accept="image/*" multiple></label>
+<label>ملف المود<input id="f" type="file"></label>
+<button id="go">انشر المود</button>
+<p id="msg" aria-live="polite"></p>
+<h3>المودات المنشورة</h3>
+<div id="list"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const API='https://api.github.com/repos/piomnb7-sudo/piomnb7-sudo.github.io/contents/';
+const say=t=>$('msg').textContent=t;
+try{$('k').value=localStorage.getItem('ghkey')||''}catch(e){}
+async function api(path,body){
+  const r=await fetch(API+path,{method:body?'PUT':'GET',cache:'no-store',headers:{Authorization:'Bearer '+$('k').value.trim(),Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status);
+  try{localStorage.setItem('ghkey',$('k').value.trim())}catch(e){}
+  return r.json();
+}
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]||'');r.onerror=no;r.readAsDataURL(blob)});
+const upload=async(name,file)=>{await api(name,{message:'add '+name,content:await b64(file)});return name};
+async function read(){
+  const f=await api('mods.js');
+  const text=new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+  return {sha:f.sha,mods:new Function(text+';return MODS')()};
+}
+async function write(mods,sha){
+  await api('mods.js',{message:'update mods',sha,content:await b64(new Blob(['const MODS = '+JSON.stringify(mods,null,2)+';\n']))});
+  show(mods);
+}
+function show(mods){
+  $('list').replaceChildren();
+  for(const m of mods){
+    const b=document.createElement('button');b.textContent='احذف: '+m.name;let sure=false;
+    b.onclick=async()=>{
+      if(!sure){sure=true;b.textContent='اضغط مرة ثانية لحذف: '+m.name;return}
+      try{const now=await read();await write(now.mods.filter(x=>x.name!==m.name),now.sha);say('انحذف المود.')}catch(e){fail(e)}
+    };
+    $('list').append(b);
+  }
+}
+const fail=e=>say('صار خطأ ('+e.message+'). 401 أو 403 يعني المفتاح أو صلاحيته غلط، وغيرها جرب مرة ثانية.');
+$('go').onclick=async()=>{
+  const name=$('n').value.trim(),file=$('f').files[0],pics=[...$('i').files].slice(0,4);
+  if(!$('k').value.trim()||!name||!$('v').value.trim()||!file||!pics.length){say('املأ المفتاح والاسم والإصدار، واختار صورة وملف المود.');return}
+  const ext=(file.name.match(/\.(mcaddon|mcpack|mcworld|zip)$/i)||[])[0];
+  if(!ext){say('ملف المود لازم يكون mcaddon أو mcpack أو mcworld أو zip.');return}
+  if(file.size>25e6){say('الملف أكبر من 25 ميغا.');return}
+  $('go').disabled=true;say('دا ينرفع، لا تطلع من الصفحة…');
+  try{
+    if((await read()).mods.some(m=>m.name===name))throw new Error('اكو مود بنفس الاسم');
+    const id='m'+Date.now(),images=[];
+    for(const [n,p] of pics.entries())images.push(await upload(id+'-'+n+((p.name.match(/\.\w+$/)||['.jpg'])[0]),p));
+    const link=await upload(id+ext.toLowerCase(),file);
+    const now=await read();
+    now.mods.unshift({name,version:$('v').value.trim(),category:$('c').value,description:$('d').value.trim(),images,link});
+    await write(now.mods,now.sha);
+    ['n','v','d','i','f'].forEach(x=>$(x).value='');
+    say('انتشر المود ✅ يظهر بالتطبيق خلال دقايق.');
+  }catch(e){fail(e)}
+  $('go').disabled=false;
+};
+if($('k').value)read().then(r=>show(r.mods)).catch(fail);
+</script>
+</body>
+</html>

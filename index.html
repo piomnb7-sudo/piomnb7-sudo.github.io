@@ -43,7 +43,7 @@ function render(){
   chips($('nav'),['الرئيسية','المفضلة','حول'],tab,n=>{tab=n;render()});
   chips($('cats'),['الكل','أسلحة','حيوانات','سيارات','أثاث'],cat,n=>{cat=n;render()});
   $('tools').hidden=tab==='حول';$('list').replaceChildren();
-  if(tab==='حول'){el('p','MC ModZone: مودات ماين كرافت بيدروك. تطبيق غير رسمي وما إله علاقة بـ Mojang أو Microsoft.',$('list'));return}
+  if(tab==='حول'){el('p','MC ModZone: مودات ماين كرافت بيدروك. تطبيق غير رسمي وما إله علاقة بـ Mojang أو Microsoft.',$('list'));const g=el('a','لوحة النشر (لصاحب التطبيق)',$('list'));g.href='admin.html';g.style.color='#7ed957';return}
   const q=$('q').value.trim().toLowerCase();
   const shown=MODS.filter(m=>m.name.toLowerCase().includes(q)&&(cat==='الكل'||m.category===cat)&&(tab!=='المفضلة'||favs.includes(m.name)));
   if(!shown.length)el('p','ماكو مودات هنا.',$('list'));
