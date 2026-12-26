@@ -1,15 +1,20 @@
 const mk=t=>document.createElement(t);
 const go=document.getElementById('go');
 if(go){
-  const i=mk('input');i.type='url';i.dir='ltr';i.placeholder='رابط الفيديو (YouTube)';
-  go.before(i);
+  const box=mk('label');box.textContent='فيديو المود (لحد 50 ميغا)';
+  const f=mk('input');f.type='file';f.accept='video/*';box.append(f);
+  const i=mk('input');i.type='url';i.dir='ltr';i.placeholder='أو رابط فيديو YouTube';
+  go.before(box,i);
   const old=write;
   write=async(mods,sha)=>{
-    const v=i.value.trim();
-    const mine=v.startsWith('https://')&&mods[0]&&mods[0].name===$('n').value.trim();
-    if(mine)mods[0].video=v;
+    const file=f.files[0],link=i.value.trim();
+    const mine=(file||link.startsWith('https://'))&&mods[0]&&mods[0].name===$('n').value.trim();
+    if(mine){
+      if(file&&file.size>50e6)throw new Error('الفيديو أكبر من 50 ميغا');
+      mods[0].video=file?await upload('v'+Date.now()+'.mp4',file):link;
+    }
     await old(mods,sha);
-    if(mine)i.value='';
+    if(mine){f.value='';i.value=''}
   };
 }else{
   const old=detail;
