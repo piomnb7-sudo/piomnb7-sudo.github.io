@@ -3,66 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#15181a">
+<meta name="theme-color" content="#101513">
 <title>MC ModZone</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#15181a;color:#fff;font:16px/1.6 system-ui,sans-serif}
-main{max-width:640px;margin:auto;padding:16px 16px 90px}
-h1{margin:0 0 12px;color:#7ed957}
-input{width:100%;padding:12px;font:inherit;background:#252a2d;color:#fff;border:2px solid #3f7d20;border-radius:8px}
-button,.dl{font:inherit;border:0;border-radius:8px;padding:6px 14px;background:#252a2d;color:#fff;white-space:nowrap}
-button.on,.dl{background:#7ed957;color:#10200a;font-weight:700}
-#cats{display:flex;gap:6px;overflow-x:auto;margin-top:10px}
-article{background:#252a2d;border-radius:12px;padding:12px;margin-top:12px;overflow-wrap:anywhere}
-article img{width:100%;border-radius:8px;display:block;margin-bottom:8px}
-.card img{height:180px;object-fit:cover}
-.dl{display:block;text-align:center;text-decoration:none;margin:10px 0}
-p{white-space:pre-wrap}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:8px;background:#15181a}
+body{margin:0;background:linear-gradient(#24362c,#101513 320px) #101513;color:#fff;font:15px/1.5 system-ui,sans-serif;min-height:100vh}
+main{max-width:640px;margin:auto;padding:16px 14px 100px}
+h1{margin:0 0 12px;font-size:1.4rem}
+h3{margin:16px 0 8px;font-size:1rem}
+input,select{font:inherit;color:#fff;background:#1d2622;border:1px solid #34423b;border-radius:20px;padding:10px 14px}
+input{width:100%}
+button,a.btn{font:inherit;color:#fff;background:#1d2622;border:1px solid #34423b;border-radius:20px;padding:6px 16px;white-space:nowrap;text-decoration:none;text-align:center}
+button.on{background:#2f5c40;border-color:#7ee2a0;color:#aef5c4}
+.row,.slider{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.row{margin-top:10px}
+.slider{scroll-snap-type:x mandatory}
+.slide{flex:0 0 88%;height:180px;position:relative;scroll-snap-align:center;border-radius:18px;overflow:hidden;background:#1d2622}
+.slide div{position:absolute;bottom:0;left:0;right:0;padding:30px 12px 10px;background:linear-gradient(transparent,#000c);font-weight:700}
+img{width:100%;height:100%;object-fit:cover;display:block}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
+.item .pic{aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#1d2622}
+.item b{display:block;margin-top:6px;overflow-wrap:anywhere}
+small{color:#9fb0a7}
+.hero{border-radius:18px;overflow:hidden;margin:10px 0}
+.hero img,.shot{height:auto}
+.shot{border-radius:14px;margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.stats div,.stats button{background:#1d2622;border:1px solid #34423b;border-radius:16px;padding:10px;text-align:center;color:#fff}
+p{white-space:pre-wrap;overflow-wrap:anywhere}
+.dl{display:block;margin-top:16px;padding:14px!important;background:#8ef0ae!important;color:#08200f!important;font-weight:700}
+nav{position:fixed;bottom:10px;left:14px;right:14px;max-width:612px;margin:auto;display:flex;justify-content:space-around;padding:8px;background:#1b2420ee;border:1px solid #34423b;border-radius:30px}
+nav button{border:0;background:none}
 </style>
 </head>
 <body>
-<main>
-<h1>MC ModZone</h1>
-<div id="tools"><input id="q" placeholder="ابحث عن مود" aria-label="بحث"><div id="cats"></div></div>
-<div id="list"></div>
-</main>
+<main id="app"></main>
 <nav id="nav"></nav>
 <script src="mods.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-const el=(t,text,p)=>{const e=document.createElement(t);e.textContent=text;p.append(e);return e};
-let cat='الكل',tab='الرئيسية',favs=[];
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+const el=(t,p,text,cls)=>{const e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;p.append(e);return e};
+const pic=(src,p,cls)=>{const i=el('img',p,'',cls);i.src=src||'icon-512.png';i.alt='';i.loading='lazy'};
+const cats=['الكل','أسلحة','حيوانات','سيارات','أثاث','مابات','رعب','مودات','شيدرات'];
+let tab='الرئيسية',cat='الكل',q='',sort='new',open=null,favs=[];
 try{favs=JSON.parse(localStorage.getItem('favs'))||[]}catch(e){}
-function chips(box,names,cur,pick){box.replaceChildren();for(const n of names){const b=el('button',n,box);if(n===cur)b.className='on';b.onclick=()=>pick(n)}}
-function images(m,p,all){for(const src of (m.images||[]).slice(0,all?4:1)){const i=el('img','',p);i.src=src;i.alt=m.name}}
-function render(){
-  chips($('nav'),['الرئيسية','المفضلة','حول'],tab,n=>{tab=n;render()});
-  chips($('cats'),['الكل','أسلحة','حيوانات','سيارات','أثاث','مابات','رعب','مودات','شيدرات'],cat,n=>{cat=n;render()});
-  $('tools').hidden=tab==='حول';$('list').replaceChildren();
-  if(tab==='حول'){el('p','MC ModZone: مودات ماين كرافت بيدروك. تطبيق غير رسمي وما إله علاقة بـ Mojang أو Microsoft.',$('list'));const g=el('a','لوحة النشر (لصاحب التطبيق)',$('list'));g.href='admin.html';g.style.color='#7ed957';return}
-  const q=$('q').value.trim().toLowerCase();
-  const shown=MODS.filter(m=>m.name.toLowerCase().includes(q)&&(cat==='الكل'||m.category===cat)&&(tab!=='المفضلة'||favs.includes(m.name)));
-  if(!shown.length)el('p','ماكو مودات هنا.',$('list'));
-  for(const m of shown){
-    const a=el('article','',$('list'));a.className='card';a.tabIndex=0;
-    images(m,a);el('strong',m.name,a);el('div','بيدروك '+m.version,a);
-    a.onclick=()=>detail(m);
+function chips(p,names,cur,pick){const r=el('div',p,'','row');for(const n of names)el('button',r,n,n===cur?'on':'').onclick=()=>pick(n)}
+function show(m){open=m;history.pushState({},'');draw();scrollTo(0,0)}
+onpopstate=()=>{open=null;draw()};
+function list(box){
+  box.replaceChildren();
+  let s=MODS.filter(m=>m.name.toLowerCase().includes(q.toLowerCase())&&(cat==='الكل'||m.category===cat)&&(tab!=='المفضلة'||favs.includes(m.name)));
+  if(sort==='name')s=[...s].sort((a,b)=>a.name.localeCompare(b.name));
+  if(!s.length){el('p',box,'ماكو مودات هنا.');return}
+  const g=el('div',box,'','grid');
+  for(const m of s){const c=el('div',g,'','item');pic((m.images||[])[0],el('div',c,'','pic'));el('b',c,m.name);el('small',c,m.category+' • '+m.version);c.onclick=()=>show(m)}
+}
+function draw(){
+  app.replaceChildren();nav.replaceChildren();nav.hidden=!!open;
+  if(open)return detail(open);
+  for(const n of ['الرئيسية','المفضلة','حول'])el('button',nav,n,n===tab?'on':'').onclick=()=>{tab=n;draw()};
+  el('h1',app,'MC ModZone');
+  if(tab==='حول'){el('p',app,'مودات ماين كرافت بيدروك. تطبيق غير رسمي وما إله علاقة بـ Mojang أو Microsoft.');el('a',app,'لوحة النشر (لصاحب التطبيق)','btn').href='admin.html';return}
+  const s=el('input',app);s.placeholder='ابحث عن مود';s.value=q;
+  chips(app,cats,cat,n=>{cat=n;draw()});
+  if(tab==='الرئيسية'&&cat==='الكل'&&MODS.length){
+    el('h3',app,'أحدث المودات');const r=el('div',app,'','slider');
+    for(const m of MODS.slice(0,5)){const c=el('div',r,'','slide');pic((m.images||[])[0],c);el('div',c,m.name);c.onclick=()=>show(m)}
   }
+  const bar=el('div',app,'','bar');el('small',bar,MODS.length+' مود');
+  const o=el('select',bar);for(const [v,t] of [['new','الأحدث'],['name','حسب الاسم']])el('option',o,t).value=v;o.value=sort;
+  const box=el('div',app);o.onchange=()=>{sort=o.value;list(box)};
+  s.oninput=()=>{q=s.value;list(box)};list(box);
 }
 function detail(m){
-  $('tools').hidden=true;$('list').replaceChildren();scrollTo(0,0);
-  el('button','رجوع',$('list')).onclick=render;
-  const a=el('article','',$('list'));
-  el('h2',m.name,a);el('div','بيدروك '+m.version,a);el('p',m.description,a);images(m,a,true);
-  const l=el('a','تحميل المود',a);l.className='dl';l.href=m.link;l.target='_blank';l.rel='noopener';
-  const f=el('button',favs.includes(m.name)?'إزالة من المفضلة':'أضف للمفضلة',a);
-  f.onclick=()=>{favs=favs.includes(m.name)?favs.filter(x=>x!==m.name):[...favs,m.name];try{localStorage.setItem('favs',JSON.stringify(favs))}catch(e){}detail(m)};
+  el('button',app,'رجوع').onclick=()=>history.back();
+  const imgs=m.images||[];pic(imgs[0],el('div',app,'','hero'));
+  el('h1',app,m.name);el('small',app,'بيدروك '+m.version+' • '+m.category);
+  const st=el('div',app,'','stats'),fav=favs.includes(m.name);
+  el('button',st,fav?'♥ بالمفضلة':'♡ للمفضلة').onclick=()=>{favs=fav?favs.filter(x=>x!==m.name):[...favs,m.name];try{localStorage.setItem('favs',JSON.stringify(favs))}catch(e){}draw()};
+  const sh=el('button',st,'مشاركة');sh.onclick=async()=>{const u=new URL(m.link,location.href).href;try{if(navigator.share)await navigator.share({title:m.name,url:u});else{await navigator.clipboard.writeText(u);sh.textContent='انتسخ الرابط'}}catch(e){}};
+  el('div',st,imgs.length+' صور');
+  el('h3',app,'الوصف');el('p',app,m.description||'ماكو وصف.');
+  for(const src of imgs.slice(1))pic(src,app,'shot');
+  const a=el('a',app,'تحميل المود','btn dl');a.href=m.link;a.target='_blank';a.rel='noopener';
 }
-$('q').oninput=render;render();
+draw();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
