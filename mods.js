@@ -1,5 +1,15 @@
 const MODS = [
   {
+    "name": "لايف ستيل ❤",
+    "version": "26.70",
+    "category": "مودات",
+    "description": "مود يضيف نظام سرقة القلوب إلى ماينكرافت! انتبه، فكل موت يكلّفك قلباً، بينما قتل لاعب آخر يمنحك قلباً إضافياً.\n\n⭐ طريقة اللعب:\n• عند الموت تخسر قلباً.\n• عند قتل لاعب تحصل على قلب إضافي.\n• تنافس مع اللاعبين وحافظ على قلوبك!",
+    "images": [
+      "m1798281884226-0.jpg"
+    ],
+    "link": "https://github.com/piomnb7-sudo/piomnb7-sudo.github.io/releases/download/untagged-4035166538dbaba06f7a/Christmas.Dweller.V2.mcaddon"
+  },
+  {
     "name": "🪓 سانتا الشرير",
     "version": "26.70",
     "category": "رعب",
