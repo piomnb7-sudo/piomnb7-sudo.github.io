@@ -1,5 +1,18 @@
 const MODS = [
   {
+    "name": "FantasyCraft🧌",
+    "version": "26.70",
+    "category": "مودات",
+    "description": "✨FantasyCraft هي إضافة كاملة مستوحاة من عالم الفانتازيا والفلكلور والأساطير.\n\n🔥 أكثر من 80 مخلوقًا جديدًا\n🔥 أكثر من 50 نوعًا من المباني\n🔥 أكثر من 10 بيئات حيوية جديدة\n🔥 دروع وأسلحة والمزيد",
+    "images": [
+      "m1798284097604-0.jpg",
+      "m1798284097604-1.jpg",
+      "m1798284097604-2.jpg",
+      "m1798284097604-3.jpg"
+    ],
+    "link": "https://github.com/piomnb7-sudo/piomnb7-sudo.github.io/releases/download/mod4/FantasyCraft.mcaddon"
+  },
+  {
     "name": "لايف ستيل ❤",
     "version": "26.70",
     "category": "مودات",
