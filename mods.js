@@ -1,5 +1,15 @@
 const MODS = [
   {
+    "name": "مود دليل التصنيع📃",
+    "version": "26.70",
+    "category": "مودات",
+    "description": "هذا المود راح يسويلك شرح لكل ايتم كيف تصنعة مشابة لـ مود الجاف",
+    "images": [
+      "m1798305143261-0.jpg"
+    ],
+    "link": "https://github.com/piomnb7-sudo/piomnb7-sudo.github.io/releases/download/mod9/default.mcaddon"
+  },
+  {
     "name": "Advanced 3x3x3 Pickaxe",
     "version": "26.70",
     "category": "مودات",
