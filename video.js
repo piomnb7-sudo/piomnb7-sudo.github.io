@@ -1,4 +1,4 @@
-if(typeof cats!=='undefined'&&!cats.includes('ريسورس باكات'))cats.push('ريسورس باكات');
+{const s=document.createElement('style');s.textContent='.slide{height:auto!important;aspect-ratio:2/1;align-self:flex-start;border-radius:10px}.slide img{position:absolute;inset:0}.slide div{font-size:13px}';document.head.append(s)}if(typeof cats!=='undefined'&&!cats.includes('ريسورس باكات'))cats.push('ريسورس باكات');
 {const s=document.getElementById('c');if(s){const o=document.createElement('option');o.textContent='ريسورس باكات';s.append(o)}}
 
 if(typeof draw==='function'){
