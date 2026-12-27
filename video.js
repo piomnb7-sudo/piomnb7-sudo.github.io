@@ -10,10 +10,8 @@ if(typeof draw==='function'){
     const m=MODS.find(x=>x.name===name);
     const n=m&&counts[same(m.link)];
     if(n===undefined)return;
-    const b=document.createElement('span');
-    b.textContent='⬇ '+short(n);
+    const b=el('span',box,'⬇ '+short(n));
     b.style.cssText='display:table;margin-top:3px;padding:0 6px;border:1px solid #3b82f6;border-radius:6px;background:#e8f1ff;color:#1d4ed8;font-size:11px;font-weight:700';
-    box.append(b);
   };
   const oldList=list;
   list=box=>{
@@ -26,6 +24,32 @@ if(typeof draw==='function'){
     badge(m.name,app);
     const b=app.lastChild;
     if(b.tagName==='SPAN')app.querySelector('.stats').before(b);
+  };
+  const oldDraw=draw;
+  draw=()=>{
+    oldDraw();
+    if(open)return;
+    const home=tab==='الرئيسية';
+    if(home||tab==='حول'){
+      const t=el('a',app,'📢 قناتنا على تيليجرام','btn');
+      t.href='https://t.me/MC_MOD72';t.target='_blank';t.rel='noopener';
+      t.style.cssText='display:block;margin:0 0 12px;background:#229ed9;border-color:#229ed9;font-weight:700';
+      app.querySelector('h1').after(t);
+    }
+    if(!home||cat!=='الكل')return;
+    const num=m=>counts[same(m.link)]||0;
+    const top=MODS.filter(num).sort((a,b)=>num(b)-num(a)).slice(0,5);
+    if(!top.length)return;
+    const box=el('div',app);
+    el('h3',box,'🔥 الأكثر تنزيلاً');
+    const r=el('div',box,'','slider');
+    for(const m of top){
+      const c=el('div',r,'','slide');
+      pic((m.images||[])[0],c);
+      el('div',c,m.name+' • ⬇ '+short(num(m)));
+      c.onclick=()=>show(m);
+    }
+    app.querySelector('.bar').before(box);
   };
   draw();
   fetch('https://api.github.com/repos/piomnb7-sudo/piomnb7-sudo.github.io/releases?per_page=100')
