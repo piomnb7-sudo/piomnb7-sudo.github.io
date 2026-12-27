@@ -1,3 +1,6 @@
+if(typeof cats!=='undefined'&&!cats.includes('ريسورس باكات'))cats.push('ريسورس باكات');
+{const s=document.getElementById('c');if(s){const o=document.createElement('option');o.textContent='ريسورس باكات';s.append(o)}}
+
 if(typeof draw==='function'){
   const same=u=>{try{return decodeURIComponent(u)}catch(e){return u}};
   let counts={};
@@ -9,7 +12,7 @@ if(typeof draw==='function'){
     if(n===undefined)return;
     const b=document.createElement('span');
     b.textContent='⬇ '+short(n);
-    b.style.cssText='display:table;margin-top:6px;padding:3px 12px;border:1px solid #3b82f6;border-radius:8px;background:#e8f1ff;color:#1d4ed8;font-weight:700';
+    b.style.cssText='display:table;margin-top:3px;padding:0 6px;border:1px solid #3b82f6;border-radius:6px;background:#e8f1ff;color:#1d4ed8;font-size:11px;font-weight:700';
     box.append(b);
   };
   const oldList=list;
@@ -20,7 +23,7 @@ if(typeof draw==='function'){
   const oldDetail=detail;
   detail=m=>{
     oldDetail(m);
-    badge(m.name,app.querySelector('.stats').parentNode);
+    badge(m.name,app);
     const b=app.lastChild;
     if(b.tagName==='SPAN')app.querySelector('.stats').before(b);
   };
