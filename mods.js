@@ -1,5 +1,18 @@
 const MODS = [
   {
+    "name": "Holiday Helpers🎅",
+    "version": "26.70",
+    "category": "مودات",
+    "description": "📖 أضف أجواء الأعياد والاحتفالات إلى عالم ماينكرافت! استمتع بشخصيات سانتا الصغيرة، والهدايا اليومية، والديكورات الاحتفالية التي تجعل عالمك مليئاً بالأجواء الشتوية الجميلة. 🎅\n✨ Features:\n• 🎅 استدعاء شخصيات سانتا الصغيرة.\n• 🎁 هدايا يومية داخل اللعبة.\n• 🎄 أكثر من 25 بلوك احتفالي.\n• 🍪 أكثر من 10 أطعمة احتفالية.\n• 🪆 أكثر من 5 شخصيات Nutcracker.\n• ❄️ ديكورات وأجواء شتوية مميزة.",
+    "images": [
+      "m1798366266804-0.jpg",
+      "m1798366266804-1.jpg",
+      "m1798366266804-2.jpg",
+      "m1798366266804-3.jpg"
+    ],
+    "link": "https://github.com/piomnb7-sudo/piomnb7-sudo.github.io/releases/download/mod11/Holiday.Helpers.addon.mcaddon"
+  },
+  {
     "name": "Sweet Potato Cat🐈",
     "version": "26.70",
     "category": "مودات",
