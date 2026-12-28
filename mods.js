@@ -1,5 +1,15 @@
 const MODS = [
   {
+    "name": "اضهار معلومات الاعب",
+    "version": "26.70",
+    "category": "ريسورس باكات",
+    "description": "يخليك تشوف معلومات الاعب مثل جي تي اي والعاب المحاكاة",
+    "images": [
+      "m1798432003153-0.jpg"
+    ],
+    "link": "https://github.com/piomnb7-sudo/piomnb7-sudo.github.io/releases/download/mod16/default.mcpack"
+  },
+  {
     "name": "Backpacks🎒",
     "version": "26.70",
     "category": "مودات",
