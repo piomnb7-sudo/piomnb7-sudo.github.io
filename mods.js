@@ -1,5 +1,17 @@
 const MODS = [
   {
+    "name": "آلة الحفر⛏️",
+    "version": "26.70",
+    "category": "سيارات",
+    "description": "أضف آلة الحفر إلى عالم ماينكرافت، مستوحاة من المود المستخدم في سيرفر إنفنتي كرافت!\n⭐ المميزات: • آلة حفر داخل اللعبة. • تجربة مستوحاة من إنفنتي كرافت.",
+    "images": [
+      "m1798463348571-0.jpg",
+      "m1798463348571-1.jpg",
+      "m1798463348571-2.jpg"
+    ],
+    "link": "https://github.com/piomnb7-sudo/piomnb7-sudo.github.io/releases/download/mod17/default.mcaddon"
+  },
+  {
     "name": "اضهار معلومات الاعب",
     "version": "26.70",
     "category": "ريسورس باكات",
