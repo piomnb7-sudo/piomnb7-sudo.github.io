@@ -61,3 +61,31 @@ if(typeof draw==='function'){
       draw();
     }).catch(()=>{});
 }
+{const DB='https://modzone-72497-default-rtdb.firebaseio.com/likes';
+if(typeof detail==='function'){
+  let me='';
+  try{me=localStorage.getItem('uid')||'';if(!me){me='u'+Math.random().toString(36).slice(2,12);localStorage.setItem('uid',me)}}catch(e){me='u'+Math.random().toString(36).slice(2,12)}
+  const prev=detail;
+  detail=m=>{
+    prev(m);
+    for(const x of [...app.querySelectorAll('button')])if(x.textContent.startsWith('👍'))x.remove();
+    const url=DB+'/'+encodeURIComponent(m.name.replace(/[.#$\[\]\/]/g,'_'));
+    const b=el('button',app,'👍 ...');
+    b.style.cssText='display:block;width:100%;margin-top:12px;padding:10px';
+    app.querySelector('.dl').before(b);
+    let all={},busy=true;
+    const paint=()=>{b.textContent='👍 '+Object.keys(all).length;b.className=all[me]?'on':''};
+    fetch(url+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{all=d||{};busy=false;paint()}).catch(()=>{b.textContent='👍'});
+    b.onclick=async()=>{
+      if(busy)return;busy=true;
+      const on=!all[me];
+      try{
+        const r=await fetch(url+'/'+me+'.json',{method:on?'PUT':'DELETE',body:on?'true':undefined});
+        if(!r.ok)throw 0;
+        if(on)all[me]=true;else delete all[me];
+        paint();
+      }catch(e){}
+      busy=false;
+    };
+  };
+}}
