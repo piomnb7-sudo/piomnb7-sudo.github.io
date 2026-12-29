@@ -66,7 +66,7 @@ function show(mods){
 }
 const fail=e=>say('صار خطأ ('+e.message+'). 401 أو 403 يعني المفتاح أو صلاحيته غلط، وغيرها جرب مرة ثانية.');
 $('go').onclick=async()=>{
-  const name=$('n').value.trim(),file=$('f').files[0],pics=[...$('i').files].slice(0,4),url=$('u').value.trim();
+  const name=$('n').value.trim(),file=$('f').files[0],pics=[...$('i').files].slice(0,15),url=$('u').value.trim();
   if(!$('k').value.trim()||!name||!$('v').value.trim()||(!file&&!url)||!pics.length){say('املأ المفتاح والاسم والإصدار، واختار صورة، وملف المود أو رابطه.');return}
   if(url&&!url.startsWith('https://')){say('الرابط لازم يبدأ بـ https://');return}
   const ext=url?'':(file.name.match(/\.(mcaddon|mcpack|mcworld|zip)$/i)||[])[0];
