@@ -141,3 +141,20 @@ if(go){
     v.replaceWith(e);
   };
 }}
+{const s=document.createElement('style');s.textContent='nav[hidden]{display:none}';document.head.append(s);
+if(typeof detail==='function'){
+  const old=detail;
+  detail=m=>{
+    old(m);
+    const like=[...app.querySelectorAll('button')].find(x=>x.textContent.startsWith('👍'));
+    const stats=app.querySelector('.stats');
+    if(!like||!stats)return;
+    const count=[...app.querySelectorAll('span')].find(x=>x.textContent.startsWith('⬇'));
+    const row=el('div',app);
+    row.style.cssText='display:flex;gap:8px;align-items:center;margin-top:6px';
+    if(count){count.style.margin='0';row.append(count)}
+    like.style.cssText='padding:0 12px;font-size:13px;border-radius:8px';
+    row.append(like);
+    stats.before(row);
+  };
+}}
