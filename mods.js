@@ -1,5 +1,21 @@
 const MODS = [
   {
+    "name": "Wizard Craft🪄",
+    "version": "26.70",
+    "category": "مودات",
+    "description": "انغمس في عالم إضافة Wizard Craft الساحر، حيث تنبض الحياة بالسحر والتعاويذ وطرق تحضير الجرعات غير التقليدية، بالإضافة إلى التحليق في أرجاء عالمك على ظهور المخلوقات السحرية والمكانس.\n\n- تعلّم 10 تعاويذ مختلفة وأضفها إلى عصاك السحرية.\n\n- تحضير جرعات ومشروبات سحرية مخصصة.\n- دروع سحرية (16 لونًا مختلفًا).",
+    "images": [
+      "m1798627490022-0.jpg",
+      "m1798627490022-1.jpg",
+      "m1798627490022-2.jpg",
+      "m1798627490022-3.jpg",
+      "m1798627490022-4.jpg",
+      "m1798627490022-5.jpg"
+    ],
+    "link": "https://github.com/piomnb7-sudo/piomnb7-sudo.github.io/releases/download/mod24/Wizard.Craft.Add-On.mcaddon",
+    "video": "https://m.youtube.com/watch?v=Z17-qbOEwBQ&pp=0gcJCWcCo7VqN5tDiggCQAE%3D"
+  },
+  {
     "name": "Carry Add-On",
     "version": "26.70",
     "category": "مودات",
