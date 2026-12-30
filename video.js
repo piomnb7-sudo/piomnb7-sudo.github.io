@@ -101,7 +101,7 @@ if(go){
     const file=f.files[0],link=i.value.trim();
     const mine=(file||link.startsWith('https://'))&&mods[0]&&mods[0].name===$('n').value.trim();
     if(mine){
-      if(file&&file.size>25e6)throw new Error('الفيديو أكبر من 25 ميغا');
+      if(file&&file.size>70e6)throw new Error('الفيديو أكبر من 25 ميغا');
       mods[0].video=file?await upload('v'+Date.now()+'.mp4',file):link;
     }
     await old(mods,sha);
