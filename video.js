@@ -120,3 +120,24 @@ if(go){
     app.querySelector('.dl').before(e);
   };
 }}
+{if(typeof detail==='function'){
+  const old=detail;
+  detail=m=>{
+    old(m);
+    if(!m.video||!m.video.includes('tiktok.com'))return;
+    const v=app.querySelector('video');
+    if(!v)return;
+    const id=m.video.match(/\/video\/(\d+)/);
+    const e=document.createElement(id?'iframe':'a');
+    if(id){
+      e.src='https://www.tiktok.com/player/v1/'+id[1];
+      e.allowFullscreen=true;
+      e.style.cssText='width:100%;aspect-ratio:9/16;border:0;border-radius:14px;margin-top:12px';
+    }else{
+      e.href=m.video;e.target='_blank';e.rel='noopener';e.className='btn';
+      e.textContent='▶ شاهد الفيديو على تيك توك';
+      e.style.cssText='display:block;margin-top:12px;padding:12px';
+    }
+    v.replaceWith(e);
+  };
+}}
