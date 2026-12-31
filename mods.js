@@ -1,5 +1,18 @@
 const MODS = [
   {
+    "name": "XENOBAND - Ben10",
+    "version": "26.70",
+    "category": "مودات",
+    "description": "وقت الأبطال! ارتدِ أومنيتريكس الأسطوري على معصمك الأيسر وتحول إلى 10 فضائيين فريدين. تنتظرك نماذج مفصلة، ورسوم متحركة، وقدرات خارقة مميزة: سحق الأعداء \nبالأرض",
+    "images": [
+      "m1798705810853-0.jpg",
+      "m1798705810853-1.jpg",
+      "m1798705810853-2.jpg"
+    ],
+    "link": "https://github.com/piomnb7-sudo/piomnb7-sudo.github.io/releases/download/mod25/XENOBAND_v2_7_0_Watch_Overview.mcaddon",
+    "video": "https://www.tiktok.com/@sof.sof67/video/7725379430964563201?_r=1&_t=ZS-9CgJxbmtrDo"
+  },
+  {
     "name": "Wizard Craft🪄",
     "version": "26.70",
     "category": "مودات",
