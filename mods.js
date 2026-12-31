@@ -1,5 +1,15 @@
 const MODS = [
   {
+    "name": "ثعالب عادية🦊",
+    "version": "26.70",
+    "category": "حيوانات",
+    "description": "تصميم جديد للثعلب: مظهر أكثر تفصيلاً، وحركات سلسة، وشكل ذيل فريد يحل محل الشكل الافتراضي تمامًا.",
+    "images": [
+      "m1798735036120-0.jpg"
+    ],
+    "link": "https://github.com/piomnb7-sudo/piomnb7-sudo.github.io/releases/download/mod26/default.mcpack"
+  },
+  {
     "name": "XENOBAND - Ben10",
     "version": "26.70",
     "category": "مودات",
