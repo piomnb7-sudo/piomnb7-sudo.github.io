@@ -1,5 +1,16 @@
 const MODS = [
   {
+    "name": "💀 HARDCORE REVIVE ADD-ON",
+    "version": "26.70",
+    "category": "مودات",
+    "description": "لا تدع الموت ينهي مغامرتك في عالم الهاردكور! 🔥 مع هذه الإضافة، حتى بعد موتك في وضع الهاردكور، لن يتم حذف عالمك أو خسارة تقدمك، بل ستتم إعادة إحيائك (Respawn) لتكمل مغامرتك من جديد! \n✨ مميزات الإضافة:\n💀 إمكانية العودة للحياة بعد الموت.\n🔄 إعادة إحياء اللاعب (Respawn).\n🌍 الحفاظ على العالم دون حذفه.\n⚔️ مواصلة اللعب والمغامرة بعد الموت.\n🔥 استمر في تحدي الهاردكور دون أن تفقد عالمك!",
+    "images": [
+      "m1798830508331-0.jpg"
+    ],
+    "link": "https://github.com/piomnb7-sudo/piomnb7-sudo.github.io/releases/download/mod30/hardcore_respawn_v4.mcpack",
+    "video": "https://www.tiktok.com/@sof.sof67/video/7725860792494460166?_r=1&_t=ZS-9CiXRx6XQIO"
+  },
+  {
     "name": "𝗕𝗟𝗢𝗢𝗗 🩸",
     "version": "26.70",
     "category": "مودات",
